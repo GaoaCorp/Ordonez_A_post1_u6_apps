@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Excluimos explícitamente el archivo de EncryptedSharedPreferences del
+    backup automático de Android. Aunque el contenido está cifrado con la
+    MasterKey, la clave vive en el Android Keystore del dispositivo original
+    y no se puede restaurar en otro device, por lo que incluirlo en el
+    backup sólo generaría datos irrecuperables y riesgo de exfiltración.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="secure_notes_prefs.xml" />
+</full-backup-content>

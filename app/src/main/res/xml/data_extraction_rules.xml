@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bloquea tanto cloud-backup como device-transfer para el archivo de
+    preferencias cifradas. Esto evita que D2D transfer traslade datos
+    cuyas claves ya no serán válidas en el nuevo dispositivo.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="secure_notes_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="secure_notes_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>
