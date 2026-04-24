@@ -100,8 +100,8 @@ implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
 
 1. **Clonar el repositorio**
    ```bash
-   git clone https://github.com/<tu-usuario>/Apellido_post1_u6.git
-   cd Apellido_post1_u6
+   git clone https://github.com/GaoaCorp/Ordonez_A_post1_u6_apps.git
+   cd Ordonez_A_post1_u6_apps
    ```
 
 2. **Abrir en Android Studio**
@@ -124,7 +124,7 @@ implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
 ## 📁 Estructura del proyecto
 
 ```
-Apellido_post1_u6/
+Ordonez_A_post1_u6_apps
 ├── README.md                           ← este archivo
 ├── .gitignore
 ├── build.gradle.kts                    ← top-level
