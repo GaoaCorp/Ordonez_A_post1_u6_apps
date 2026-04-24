@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:gravity="center"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Almacenamiento cifrado + Biometría"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:paddingBottom="16dp"
+            android:textColor="@color/secondary_text" />
+
+        <!-- Estado del sistema -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/tvEstadoToken"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Estado: sin token"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvEstadoBiometria"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Biometría: verificando..."
+                    android:textSize="14sp"
+                    android:paddingTop="4dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Sección: Guardar token -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. Guardar token de sesión"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <EditText
+            android:id="@+id/etToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Pegue aquí un JWT u otro token"
+            android:inputType="textVisiblePassword"
+            android:autofillHints="no"
+            android:importantForAutofill="no" />
+
+        <Button
+            android:id="@+id/btnGuardarToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar token cifrado"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Sección: Guardar nota -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Guardar nota personal"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <EditText
+            android:id="@+id/etNota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Escriba una nota sensible"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:autofillHints="no"
+            android:importantForAutofill="no" />
+
+        <Button
+            android:id="@+id/btnGuardarNota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar nota cifrada"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Sección: Acceso autenticado -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="3. Revelar contenido (requiere biometría / PIN)"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <Button
+            android:id="@+id/btnAutenticar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Autenticar y revelar" />
+
+        <Button
+            android:id="@+id/btnConfigurarPin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Configurar PIN de respaldo"
+            style="?android:attr/buttonBarButtonStyle" />
+
+        <!-- Grupo revelado tras autenticación -->
+        <LinearLayout
+            android:id="@+id/grupoRevelado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="@color/revealed_bg"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvTokenRevelado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Token:"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:id="@+id/tvNotaRevelada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nota:"
+                android:paddingTop="4dp"
+                android:textIsSelectable="true" />
+
+            <Button
+                android:id="@+id/btnBloquear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bloquear de nuevo"
+                style="?android:attr/buttonBarButtonStyle" />
+        </LinearLayout>
+
+        <!-- Sección: logout -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?android:attr/listDivider"
+            android:layout_marginVertical="8dp" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cerrar sesión (logout seguro)"
+            android:backgroundTint="@color/danger" />
+
+    </LinearLayout>
+</ScrollView>
